@@ -1,14 +1,5 @@
-use axum::Router;
+use cf_core::AppState;
 use jiff::SignedDuration;
-use sqlx::PgPool;
-use sqlx::postgres::PgPoolOptions;
-
-mod config;
-
-#[derive(Debug, Clone)]
-struct AppState {
-    pool: PgPool,
-}
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -18,28 +9,21 @@ async fn main() -> anyhow::Result<()> {
         .with_env_filter(tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into()))
         .init();
 
-    let config = config::from_env()?;
+    let state = AppState::new().await?;
 
-    let pool = PgPoolOptions::new()
-        .max_connections(config.max_db_connections)
-        .connect(&config.db_url)
-        .await?;
+    sqlx::migrate!().run(&state.pool).await?;
 
-    sqlx::migrate!().run(&pool).await?;
-
-    let state = AppState { pool };
-
-    let registry = cf_jobs::Registry::new(state.pool.clone(), state)
+    let registry = cf_jobs::Registry::new(state.pool.clone(), state.clone())
         .timezone("Europe/Berlin")
         .queue("default", 4)
         .queue("mailers", 2);
 
     let handle = registry.start().await?;
 
-    let listener = tokio::net::TcpListener::bind(config.bind).await?;
-    tracing::info!("🚀 cforum listening on {}", listener.local_addr()?);
+    let listener = tokio::net::TcpListener::bind(state.config.bind).await?;
+    tracing::info!("🚀 cforum listening on http://{}", listener.local_addr()?);
 
-    let app = Router::new();
+    let app = cf_web::routes(state);
 
     let rslt = axum::serve(listener, app.into_make_service_with_connect_info::<std::net::SocketAddr>())
         .with_graceful_shutdown(shutdown())

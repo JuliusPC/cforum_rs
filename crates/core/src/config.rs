@@ -1,6 +1,7 @@
 use std::env;
 use std::net::SocketAddr;
 
+#[derive(Clone, Debug)]
 pub struct Config {
     pub db_url: String,
     pub max_db_connections: u32,

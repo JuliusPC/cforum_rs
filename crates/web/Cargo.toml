@@ -1,0 +1,9 @@
+[package]
+name = "cf_web"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+cf_core.workspace = true
+
+axum.workspace = true

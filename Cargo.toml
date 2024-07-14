@@ -12,7 +12,10 @@ version = "0.1.0"
 edition = "2024"
 
 [workspace.dependencies]
+cf_core = { path = "crates/core" }
 cf_jobs = { path = "crates/jobs" }
+cf_query_builder = { path = "crates/query_builder" }
+cf_web = { path = "crates/web" }
 
 anyhow = { version = "1.0.104", features = ["backtrace"] }
 askama = { version = "0.16.1", features = ["serde_json"] }
@@ -25,6 +28,13 @@ thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["full"] }
 tracing = "0.1.44"
 
+
+#
+# dev-only deps
+#
+
+pretty_assertions = "1.4"
+
 [workspace.dependencies.axum]
 version = "0.8.9"
 features = ["form", "http2", "json", "macros", "multipart", "ws"]
@@ -35,7 +45,9 @@ features = ["runtime-tokio", "tls-rustls", "postgres", "json", "macros", "migrat
 
 
 [dependencies]
+cf_core.workspace = true
 cf_jobs.workspace = true
+cf_web.workspace = true
 
 anyhow.workspace = true
 askama.workspace = true
