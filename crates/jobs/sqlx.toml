@@ -1,0 +1,7 @@
+[macros.type-overrides]
+'TIMESTAMP' = "jiff_sqlx::DateTime"
+'TIMESTAMPTZ' = "jiff_sqlx::Timestamp"
+
+
+[macros.table-overrides.'jobs']
+'status' = "crate::JobStatus"
