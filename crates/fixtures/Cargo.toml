@@ -1,0 +1,13 @@
+[package]
+name = "cf_fixtures"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+cf_domains.workspace = true
+cf_query_builder.workspace = true
+
+argon2.workspace = true
+jiff.workspace = true
+jiff-sqlx.workspace = true
+sqlx.workspace = true

@@ -10,6 +10,12 @@ pub enum CoreError {
 
     #[error("sqlx error: {0}")]
     Sqlx(#[from] sqlx::Error),
+
+    #[error("Authentication failed!")]
+    AuthenticationFailed,
+
+    #[error("general error: {0}")]
+    General(String),
 }
 
 #[derive(Debug, Clone)]

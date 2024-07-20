@@ -13,11 +13,13 @@ edition = "2024"
 
 [workspace.dependencies]
 cf_core = { path = "crates/core" }
+cf_domains = { path = "crates/domains" }
 cf_jobs = { path = "crates/jobs" }
 cf_query_builder = { path = "crates/query_builder" }
 cf_web = { path = "crates/web" }
 
 anyhow = { version = "1.0.104", features = ["backtrace"] }
+argon2 = "0.6.0"
 askama = { version = "0.16.1", features = ["serde_json"] }
 askama_web = { version = "0.16.0", features = ["axum-0.8"] }
 jiff = { version = "0.2.39", features = ["serde"] }
@@ -33,6 +35,7 @@ tracing = "0.1.44"
 # dev-only deps
 #
 
+cf_fixtures = { path = "crates/fixtures" }
 pretty_assertions = "1.4"
 
 [workspace.dependencies.axum]
@@ -46,6 +49,7 @@ features = ["runtime-tokio", "tls-rustls", "postgres", "json", "macros", "migrat
 
 [dependencies]
 cf_core.workspace = true
+cf_domains.workspace = true
 cf_jobs.workspace = true
 cf_web.workspace = true
 

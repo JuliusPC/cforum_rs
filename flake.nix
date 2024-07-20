@@ -80,7 +80,6 @@
             rustNightly
             rust-analyzer
             entr
-            postgresql
             pkgsUnstable.sqlx-cli
             pkg-config
             nodejs
